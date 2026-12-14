@@ -35,4 +35,40 @@
     });
     io.observe(el);
   });
+
+  // Count-up: "<s>4.18s</s> 1.89s" counts from the struck value; a plain .nums figure counts from 0.
+  var NUM = /^(\s*)(\d+(?:\.\d+)?)([\s\S]*)$/;
+  var counters = [];
+  document.querySelectorAll("s").forEach(function (s) {
+    var n = s.nextSibling, from = parseFloat(s.textContent);
+    if (n && n.nodeType === 3 && NUM.test(n.nodeValue) && !isNaN(from)) counters.push([s.parentNode, n, from]);
+  });
+  document.querySelectorAll(".nums > div").forEach(function (d) {
+    var n = d.firstChild;
+    if (n && n.nodeType === 3 && NUM.test(n.nodeValue)) counters.push([d, n, 0]);
+  });
+  var cio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      e.target._count();
+    });
+  }, { threshold: 0.6 });
+  counters.forEach(function (c) {
+    var el = c[0], node = c[1], from = c[2], m = node.nodeValue.match(NUM);
+    var to = parseFloat(m[2]), dec = (m[2].split(".")[1] || "").length;
+    var show = function (v) { node.nodeValue = m[1] + v.toFixed(dec) + m[3]; };
+    el.style.fontVariantNumeric = "tabular-nums";
+    show(from);
+    el._count = function () {
+      var t0 = 0;
+      requestAnimationFrame(function step(t) {
+        t0 = t0 || t;
+        var k = Math.min((t - t0) / 1400, 1);
+        show(from + (to - from) * (1 - Math.pow(1 - k, 3))); // ease-out
+        if (k < 1) requestAnimationFrame(step);
+      });
+    };
+    cio.observe(el);
+  });
 })();

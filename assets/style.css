@@ -147,7 +147,9 @@ img{max-width:100%;display:block}
 .steps li::before{content:counter(s);position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:700 13px var(--display)}
 .steps b{display:block}
 .steps span{color:var(--mute);font-size:15px}
-.steps .x b{text-decoration:line-through;text-decoration-thickness:1.5px}
+.steps .x::before{content:"✕";background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);box-sizing:border-box}
+.steps .x b::after,.steps .ok b::after{content:"실패";display:inline-block;margin-left:8px;padding:1px 7px;font:700 11px Pretendard,sans-serif;vertical-align:2px;border:1.5px solid var(--ink);color:var(--ink)}
+.steps .ok b::after{content:"채택";background:var(--ink);color:var(--paper)}
 .bars .bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.4em;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
 .bars .tr{height:22px;position:relative;background:#f0f0f0}
 .bars .tr i{position:absolute;inset:0 auto 0 0;background:#bdbdbd}
