@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박유수 | Frontend Developer</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="claude:search" content="신입 프론트엔드 개발자의 한 페이지 포트폴리오 웹사이트입니다. 자기소개, 기술 스택, 교육과 경험, 다섯 개 프로젝트, 성능 개선 문제해결 사례, 연락처를 위에서 아래로 스크롤하며 봅니다. 흰 바탕과 검은 띠가 번갈아 나오는 흑백 개인 포트폴리오 템플릿 스타일입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#5f5f5f;--line:#d9d9d9;--dk:#000;--dk2:#1b1b1b;--dkline:#3a3a3a;--dkmute:#a6a6a6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Sora",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.en{font-family:"Sora",Pretendard,sans-serif}
+h2.sec{font:400 clamp(28px,4vw,40px)/1.1 "Sora",Pretendard,sans-serif;text-align:center;margin:0 0 48px;letter-spacing:-.01em}
+h2.sec b{font-weight:800}
+.dark{background:var(--dk);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid transparent}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;align-items:center;gap:8px;font:700 17px "Sora",sans-serif;text-decoration:none}
+.logo i{width:26px;height:26px;background:#000;border-radius:13px 13px 13px 2px;display:block}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font:600 15px "Sora",Pretendard,sans-serif}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#000;color:#fff;border:1px solid #000;padding:10px 18px;font:600 14px "Sora",Pretendard,sans-serif;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn:hover{background:#fff;color:#000}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #000;outline-offset:3px}
+@media(max-width:760px){nav{display:none}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Yoosoo</a>
+    <nav><ul><li><a href="#about">About Me</a></li><li><a href="#skills">Skills</a></li><li><a href="#project">Project</a></li><li><a href="#contact">Contact Me</a></li><li><a href="https://yoosoo2217.github.io/my-blog/">Blog ↗</a></li></ul></nav>
+  </div>
+</header>
+
+<style>
+.hero{padding:96px 0 112px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:center}
+.sheet{background:#000;color:#fff;box-shadow:10px 10px 0 #d9d9d9;transform:rotate(1.2deg)}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #333;font:700 12px "Sora",sans-serif;color:#aaa}
+.sheet .hd b{color:#fff}
+.sheet .hd .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:8px;animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.2}}
+.sheet .big{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #333}
+.sheet .big div{padding:18px 20px}
+.sheet .big div+div{border-left:1px solid #333}
+.sheet .big strong{display:block;font:800 40px/1 "Sora",sans-serif;letter-spacing:-.03em}
+.sheet .big small{display:block;margin-top:8px;font-size:13px;color:#aaa}
+.sheet dl{margin:0;padding:6px 20px 14px}
+.sheet dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed #333;font-size:14px}
+.sheet dl div:last-child{border-bottom:0}
+.sheet dt{color:#aaa}
+.sheet dd{margin:0;font-weight:700;text-align:right}
+.sheet dd s{color:#777;font-weight:400}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.sheet{transform:none;max-width:440px}}
+.hero h1{font:400 clamp(36px,6vw,68px)/1.2 "Sora",Pretendard,sans-serif;margin:0 0 24px;letter-spacing:-.02em}
+.hero h1 b{font-weight:800}
+.outline{font-weight:800;color:#fff;-webkit-text-stroke:1.6px #000;paint-order:stroke;background:#e9e9e9;padding:0 .12em;border:1px solid #bdbdbd}
+.hero p{color:var(--mute);max-width:620px;font-size:17px!important;margin:0 0 32px;font-size:16px}
+.soc{display:flex;gap:14px}
+.soc a{width:40px;height:40px;border:1px solid #000;display:grid;place-items:center;background:#000;color:#fff}
+.soc a:hover{background:#fff;color:#000}
+.art{position:relative;aspect-ratio:1/1;max-width:500px;justify-self:end;width:100%}
+.disc{position:absolute;inset:auto 4% 0 4%;height:38%;background:#000;border-radius:50%}
+.phone{position:absolute;left:14%;top:2%;width:44%;border:2px solid #000;border-radius:22px;padding:8px;background:#fff;transform:rotate(-4deg);box-shadow:8px 8px 0 #000}
+.phone img{width:100%;display:block;border-radius:14px}
+.hf{position:absolute;border:2px solid #000;background:#fff;box-shadow:8px 8px 0 #000}
+.hf .bb{height:22px;border-bottom:2px solid #000;display:flex;gap:6px;align-items:center;padding:0 10px;background:#fff}
+.hf .bb i{width:8px;height:8px;border-radius:50%;border:1.5px solid #000;flex:none}
+.hf .bb span{font:700 11px "Sora",Pretendard,sans-serif;margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hf img{display:block;width:100%}
+.hf.f1{left:0;top:4%;width:80%}
+.hf.f2{right:0;top:36%;width:52%}
+.hf.f3{left:10%;top:58%;width:48%}
+.tag{position:absolute;right:4%;bottom:6%;background:#fff;color:#000;border:2px solid #000;font:700 13px "Sora",Pretendard,sans-serif;padding:8px 12px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{justify-self:center;max-width:420px}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Hello I'm <b>박유수.</b><br><b>Frontend</b> <span class="outline">Developer</span><br>Based In <b>Korea.</b></h1>
+      <p>측정으로 원인을 좁혀 화면을 고치고, 기준과 정책은 팀과 문서로 맞추는 프론트엔드 개발자입니다. 첫 화면이 늦게 뜨거나 실패가 성공처럼 보이는 일도 신뢰 문제라고 생각해, 기능을 늘리기보다 먼저 측정하고 원인부터 좁혀 고쳐 왔습니다.</p>
+      <div class="soc">
+        <a href="https://github.com/yoosoo2217" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 015 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg></a>
+        <a href="https://yoosoo2217.github.io/my-blog" aria-label="개발 블로그"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg></a>
+        <a href="mailto:yoosoo051111@gmail.com" aria-label="이메일"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg></a>
+      </div>
+    </div>
+    <aside class="sheet" aria-label="한눈에 보기">
+      <div class="hd"><span><i class="dot"></i><b>Now</b> · 서비스 개발 과정 수강 중</span><span>2026.12</span></div>
+      <div class="big">
+        <div><strong>5</strong><small>프로젝트 (팀 4, 개인 1)</small></div>
+        <div><strong>115</strong><small>블로그 글 · 학습과 회고</small></div>
+      </div>
+      <dl>
+        <div><dt>로그인 FCP · Keepsy</dt><dd><s>4.18s</s> 1.89s</dd></div>
+        <div><dt>Lighthouse · Keepsy</dt><dd><s>76</s> 93</dd></div>
+        <div><dt>LMS 화면 · IEUM</dt><dd>20개</dd></div>
+        <div><dt>PM을 함께 맡은 팀</dt><dd>3곳</dd></div>
+        <div><dt>수료 예정</dt><dd>2027.02</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<style>
+.skills{padding:72px 0 96px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 24px}
+.sk{border:2px solid #000;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px;text-align:center;background:#fff}
+.sk .ic{font:800 26px/1 "Sora",sans-serif;letter-spacing:-.04em}
+.sk .nm{font:600 13px "Sora",Pretendard,sans-serif}
+.skuse{margin-top:56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid #000}
+.skuse div{padding:20px 24px 22px 0;border-bottom:1px solid var(--line)}
+.skuse div:nth-child(odd){padding-right:32px;border-right:1px solid var(--line)}
+.skuse div:nth-child(even){padding-left:32px}
+.skuse h3{margin:0 0 4px;font:700 16px "Sora",Pretendard,sans-serif}
+.skuse p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.sk .ic{font-size:20px}.sk .nm{font-size:11px}.skuse{grid-template-columns:minmax(0,1fr)}.skuse div:nth-child(n){padding:18px 0;border-right:0}}
+</style>
+<section class="skills" id="skills">
+  <div class="wrap">
+    <h2 class="sec">My <b>Skills</b></h2>
+    <div data-skills data-root="./" data-grid="grid"></div>
+    <div class="skuse">
+      <div><h3>Frontend · TypeScript, React, Next.js, Vite</h3><p>Keepsy에서 Next.js 정적 빌드의 첫 화면 성능을 개선했고, IEUM(청소년 사회성 LMS)에서 React와 TypeScript로 학습자와 교사 화면 20개를 만들었습니다.</p></div>
+      <div><h3>UI · Tailwind CSS, three.js</h3><p>IEUM 홈 화면의 3D 마을을 three.js로 구현했습니다.</p></div>
+      <div><h3>Performance and Infra · Lighthouse, Vercel, GitHub Actions</h3><p>Lighthouse로 같은 조건에서 버전을 번갈아 5회씩 측정했고, IEUM 프론트엔드를 Vercel에 배포했습니다.</p></div>
+      <div><h3>Backend · Java, Spring Boot, JPA, MySQL, JDBC</h3><p>맛집로그에서 Java, JDBC, MySQL로 리뷰 기능을 MVC 구조로 만들었습니다.</p></div>
+      <div><h3>Product · 요구사항, 기능, 정책 문서, Product Tour</h3><p>팀 프로젝트 세 곳에서 PM을 함께 맡았고, pinder에서 기능 61개 중 핵심 9단계를 고른 Product Tour를 만들었습니다.</p></div>
+      <div><h3>AI · Claude Code / 협업 · Git, GitHub</h3><p>THE LAST RECORD를 AI 코딩 도구로 하루 만에 구현했고, 병합 전 git merge-tree로 충돌을 확인하는 습관을 들였습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.exp{padding:88px 0 96px}
+.exp h2.sec{color:#fff}
+.ex{border:1px solid var(--dkline);border-radius:6px;padding:26px 28px;margin-bottom:24px;background:#000}
+.ex.hl{background:var(--dk2)}
+.ex .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.ex h3{margin:0;font:700 18px "Sora",Pretendard,sans-serif;display:flex;align-items:center;gap:12px}
+.ex h3 span{width:28px;height:28px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font:800 13px "Sora",sans-serif;flex:none}
+.ex time{font:600 14px "Sora",sans-serif;color:var(--dkmute)}
+.ex p{margin:14px 0 0;color:#cfcfcf;font-size:15px}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;border-top:1px solid var(--dkline);padding-top:28px}
+.jobs h4{margin:0 0 2px;font:700 15px Pretendard,sans-serif}
+.jobs time{font:600 13px "Sora",sans-serif;color:var(--dkmute)}
+.jobs p{margin:8px 0 0;color:#bdbdbd;font-size:14px}
+.cap{font:600 13px "Sora",Pretendard,sans-serif;color:var(--dkmute);margin:0 0 4px}
+@media(max-width:760px){.jobs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="exp dark" id="experience">
+  <div class="wrap">
+    <h2 class="sec">My <b>Experience</b></h2>
+    <div class="ex hl">
+      <div class="top"><h3><span>W</span>을지대학교 X 원티드 포텐업 서비스 개발 과정</h3><time>2026.08 – 2027.02 (수료예정)</time></div>
+      <p>팀 프로젝트 pinder, IEUM, Keepsy에서 프론트엔드와 PM을 맡았고, 맛집로그에서 리뷰 기능을 담당했습니다. 부트캠프 기간 동안 프론트엔드를 중심으로 Java와 Spring Boot 백엔드까지 함께 다뤘습니다.</p>
+    </div>
+    <div class="ex">
+      <div class="top"><h3><span>B</span>개발 학습 블로그 운영</h3><time>2026.08 – 현재</time></div>
+      <p>배운 내용과 프로젝트 회고 115편을 공개했습니다. 성능 개선의 측정 조건과 기획 문서 작성 방식까지 기록합니다.</p>
+    </div>
+    <div class="ex">
+      <div class="top"><h3><span>E</span>을지대학교 빅데이터인공지능전공</h3><time>2024.02 – 2028.02 (졸업예정)</time></div>
+      <p>학사 과정. 자격증으로 MOS Master를 보유하고 있습니다.</p>
+    </div>
+    <div class="jobs">
+      <div><p class="cap">기타 경험</p><h4>정상어학원 위례국제분원</h4><time>2025.09 – 2025.12</time><p>학생 출결과 재시험 관리, Excel로 성적 데이터를 관리하고 학부모에게 학습 결과 안내</p></div>
+      <div><p class="cap">&nbsp;</p><h4>스타필드 위례 챔피언</h4><time>2024.09 – 2025.03</time><p>POS 결제와 고객 응대, 어린이 체험 프로그램 진행, 마감 정산</p></div>
+      <div><p class="cap">&nbsp;</p><h4>배스킨라빈스</h4><time>2023.12 – 2024.08</time><p>주문과 결제, 재고와 위생 관리, 마감 정산</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{padding:96px 0}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:center}
+.frame{border:2px solid #000;padding:28px;position:relative;background:#fff}
+.frame .fs{display:block;width:100%;border:1px solid #000}
+.frame .lb{font:700 13px "Sora",Pretendard,sans-serif;margin:0 0 8px;display:flex;justify-content:space-between}
+.frame .lb em{font-style:normal;font-weight:400;color:var(--mute)}
+.tl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;align-items:center;margin:14px 0}
+.tn{font:700 13px "Sora",sans-serif}
+.tk{display:flex;height:34px;border:1.5px solid #000}
+.tk i{display:block;height:100%}
+.tk .b,.lgk .b::before{background:#111}.tk .s,.lgk .s::before{background:#fff}.tk .l,.lgk .l::before{background:repeating-linear-gradient(45deg,#000 0 3px,#fff 3px 8px)}
+.tk i+i{border-left:1.5px solid #000}
+.ax{display:flex;justify-content:space-between;margin-left:calc(4.2em + 12px);font:600 11px "Sora",sans-serif;color:var(--mute)}
+.lgk{display:flex;flex-wrap:wrap;gap:16px;margin:20px 0 14px;font-size:13px}
+.lgk span::before{content:"";display:inline-block;width:14px;height:14px;border:1.5px solid #000;margin-right:6px;vertical-align:-2px}
+.tnote{margin:0;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+.about h2.sec{text-align:left;margin-bottom:28px}
+.about p{color:var(--mute);margin:0 0 18px;font-size:16px}
+.about p b{color:var(--ink)}
+@media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr);gap:40px}.about .txt{order:-1}}
+</style>
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="frame" aria-label="로그인 화면이 보이는 시점 비교">
+      <p class="lb">로그인 화면 타임라인 <em>0 ~ 10초</em></p>
+      <div class="tl"><span class="tn">Before</span><div class="tk"><i class="b" style="width:46%"></i><i class="s" style="width:12%"></i><i class="l" style="width:23%"></i><i class="s" style="width:19%"></i></div></div>
+      <div class="tl"><span class="tn">After</span><div class="tk"><i class="b" style="width:24%"></i><i class="s" style="width:76%"></i></div></div>
+      <div class="ax"><span>0s</span><span>2.5s</span><span>5s</span><span>7.5s</span><span>10s</span></div>
+      <div class="lgk"><span class="b">빈 화면</span><span class="s">로그인 화면</span><span class="l">LOADING이 덮음</span></div>
+      <p class="tnote">Lighthouse 필름스트립 기준. 수정 전에는 4.6초에 뜬 로그인 화면을 5.8초에 LOADING이 다시 덮었고, 수정 후에는 2.4초에 로그인 폼이 보이고 덮개가 없습니다.</p>
+    </div>
+    <div class="txt">
+      <h2 class="sec">About <b>Me</b></h2>
+      <p><b>문제를 측정으로 좁히는 프론트엔드 개발자, 박유수입니다.</b> 부트캠프에서 4개월 동안 프론트엔드를 집중해서 다뤘고, 팀 프로젝트 네 개와 개인 프로젝트 하나를 만들었습니다.</p>
+      <p>Keepsy에서는 JS 번들을 27KB 줄였는데도 Lighthouse 점수가 69에서 그대로였습니다. 숫자만 보던 것을 멈추고 필름스트립을 열어 보니, 제가 만든 로딩 화면이 이미 그려진 로그인 화면을 다시 덮고 있었습니다. 병목은 JS 용량이 아니라 언제 화면이 그려지는가였고, 이 경험 이후로는 점수보다 사용자가 실제로 보는 화면부터 확인합니다.</p>
+      <p>세 팀 프로젝트에서 PM을 함께 맡아 사용자 흐름과 정책을 문서로 정리했고, 백엔드와 기준이 어긋나는 문제는 함께 정한 규칙으로 맞췄습니다. 앞으로는 화면 개발에서 출발해 기획과 성능까지 책임지는 프로덕트 엔지니어로 넓혀 가고 싶습니다.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.proj{padding:88px 0 40px}
+.proj h2.sec{color:#fff}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;padding:40px 0 64px}
+.pr.rev .media{order:2}
+.media{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#fff;color:#000;position:relative}
+.media.pc{background:#f3ecee;padding:7% 6% 0;overflow:hidden}
+.bw2{border:1.5px solid #000;background:#fff;position:relative;z-index:1;width:88%}
+.bw2.b2{position:absolute;right:-6%;top:44%;width:62%;z-index:2;box-shadow:-6px 6px 0 #000}
+.bw2 .bb{height:20px;border-bottom:1.5px solid #000;display:flex;gap:5px;align-items:center;padding:0 8px}
+.bw2 .bb i{width:7px;height:7px;border-radius:50%;border:1.2px solid #000}
+.bw2 .bb span{font:600 10px "Sora",sans-serif;margin-left:8px;color:#555}
+.bw2 img{display:block;width:100%}
+.kvs{position:absolute;left:6%;bottom:6%;z-index:3;display:flex;gap:10px}
+.kvs div{background:#000;color:#fff;padding:8px 12px;font:800 16px/1.1 "Sora",sans-serif}
+.kvs s{font-weight:400;color:#999;font-size:12px}
+.kvs small{display:block;font:600 11px Pretendard,sans-serif;color:#ccc;margin-top:3px}
+.media.pc.ie{background:#ece6fb}.media.pc.pi{background:#e3f3e8}.media.pc.lr{background:#2a2a2a}
+.media.pc.lr .bw2{border-color:#555}.media.pc.lr .bb{border-color:#555;background:#111}.media.pc.lr .bb i{border-color:#888}.media.pc.lr .bb span{color:#aaa}
+.media.pc.lr .kvs div{background:#fff;color:#000}.media.pc.lr .kvs small{color:#555}.media.pc.lr .kvs s{color:#888}
+.pr.lms .kind{display:inline-block;background:#fff;color:#000;font:800 13px Pretendard,sans-serif;padding:5px 10px;margin:0 0 12px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #444;margin:0 0 18px}
+.flow div{padding:14px 14px 16px;border-left:1px solid #444}
+.flow div:first-child{border-left:0}
+.flow b{display:block;font:800 17px Pretendard,sans-serif;margin-bottom:4px}
+.flow span{font-size:13.5px;color:#bdbdbd;line-height:1.5;display:block}
+@media(max-width:560px){.flow{grid-template-columns:minmax(0,1fr)}.flow div{border-left:0;border-top:1px solid #444}.flow div:first-child{border-top:0}}
+.media.api{background:#141414;border:1px solid #3a3a3a;aspect-ratio:auto;padding:24px;color:#fff;display:flex;flex-direction:column;gap:16px}
+.media.api .ah{margin:0;font:700 13px ui-monospace,Menlo,Consolas,monospace;color:#bbb}
+.pipe{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.pipe i{font-style:normal;color:#888}
+.nd{border:1px solid #555;padding:10px;min-height:76px}
+.nd b{display:block;font:700 14px Pretendard,sans-serif}
+.nd span{display:block;font-size:12px;color:#aaa;line-height:1.45;margin-top:4px}
+.nd.on{background:#fff;color:#000;border-color:#fff}.nd.on span{color:#444}
+.codes{width:100%;border-collapse:collapse;font-size:13px}
+.codes th{text-align:left;font-weight:600;color:#888;padding:4px 0;border-bottom:1px solid #444}
+.codes td{padding:6px 0;border-bottom:1px solid #2c2c2c;color:#ddd}
+.codes td:last-child{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#fff}
+.gm{position:relative;padding-bottom:20%}
+.gm .bw2{width:78%;border-color:#555}.gm .bw2.b2{position:absolute;right:0;top:auto;bottom:0;width:58%;box-shadow:-6px 6px 0 #000}
+.gm .bb{border-color:#555;background:#000}.gm .bb i{border-color:#888}.gm .bb span{color:#aaa}
+.media.api .shot{width:100%;border-color:#555}.media.api .shot .bb{border-color:#555;background:#000}.media.api .shot .bb i{border-color:#888}.media.api .shot .bb span{color:#aaa}
+@media(max-width:560px){.pipe{grid-template-columns:minmax(0,1fr)}.pipe i{transform:rotate(90deg);justify-self:center}}
+.media.t{padding:8%;display:flex;flex-direction:column;justify-content:space-between}
+.media.t .big{font:800 clamp(30px,4.4vw,52px)/1 "Sora",Pretendard,sans-serif;letter-spacing:-.03em}
+.media.t .sub{font:600 15px Pretendard,sans-serif;color:#444;margin-top:12px}
+.media.t .nums{display:flex;gap:28px;flex-wrap:wrap;border-top:2px solid #000;padding-top:16px}
+.media.t .nums div{font:800 30px/1 "Sora",sans-serif}
+.media.t .nums small{display:block;font:600 12px Pretendard,sans-serif;color:#555;margin-top:6px}
+.media.t.inv{background:#1b1b1b;color:#fff;border:1px solid #3a3a3a}
+.media.t.inv .sub,.media.t.inv .nums small{color:#bbb}
+.media.t.inv .nums{border-color:#fff}
+.pr .no{font:800 40px/1 "Sora",sans-serif;margin:0 0 14px}
+.pr h3{font:700 clamp(22px,2.6vw,28px)/1.25 "Sora",Pretendard,sans-serif;margin:0 0 8px}
+.pr .meta{font:600 14px "Sora",Pretendard,sans-serif;color:var(--dkmute);margin:0 0 18px}
+.pr .one{color:#e6e6e6;margin:0 0 16px}
+.pr ul{margin:0 0 20px;padding:0;list-style:none}
+.pr li{padding:9px 0;border-top:1px solid #2c2c2c;color:#cfcfcf;font-size:15px;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px}
+.pr li em{font-style:normal;font:600 12px Pretendard,sans-serif;color:#fff;border:1px solid #555;padding:2px 7px;align-self:start;text-align:center;border-radius:2px}
+.pr .lnk{display:inline-flex;gap:8px;align-items:center;font:600 14px "Sora",sans-serif;color:#fff;text-decoration:none;border-bottom:1px solid #fff;padding-bottom:2px}
+@media(max-width:820px){.pr{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 0 48px}.pr.rev .media{order:0}.pr li{grid-template-columns:minmax(0,1fr);gap:4px}.pr li em{justify-self:start}}
+</style>
+<section class="proj dark" id="project">
+  <div class="wrap">
+    <h2 class="sec">My <b>Projects</b></h2>
+
+    <article class="pr">
+      <div class="media pc">
+        <div class="bw2"><div class="bb"><i></i><i></i><i></i><span>keepsy / login</span></div><img src="assets/img/keepsy-login-pc.jpg" alt="Keepsy 매장 로그인 화면 (PC)"></div>
+        <div class="bw2 b2"><div class="bb"><i></i><i></i><i></i><span>keepsy / design-system</span></div><img src="assets/img/keepsy-ds.jpg" alt="Keepsy 관리자 디자인 시스템 화면"></div>
+        <div class="kvs"><div><s>4.18s</s> 1.89s<small>로그인 FCP</small></div><div><s>76</s> 93<small>Lighthouse</small></div></div>
+      </div>
+      <div>
+        <p class="no">01</p>
+        <h3>뷰티샵 고객 관리 CRM, Keepsy</h3>
+        <p class="meta">2026.11 – 2026.12 · 팀 5명 (BE 3, FE 2) · PM, 프론트엔드 성능</p>
+        <p class="one">뷰티샵이 고객을 관리하고 재방문을 분석하는 CRM 웹 앱입니다. 시연 데이터는 고객 3,000명입니다.</p>
+        <ul>
+          <li><em>성능 최적화</em><span>next/font 대신 폰트 CSS 비동기 로딩을 택하고 로딩 덮개를 고쳐 로그인 FCP 4.18초에서 1.89초</span></li>
+          <li><em>번들 최적화</em><span>첫 화면에 쓰지 않는 영어 사전을 동적 import로 분리해 첫 JS 230.9KB에서 203.9KB</span></li>
+          <li><em>측정 설계</em><span>같은 조건에서 버전을 번갈아 5회씩 측정해 Lighthouse 점수 76에서 93 확인</span></li>
+          <li><em>프로젝트 관리</em><span>팀 결정 사항을 기록하고 이슈를 나눠 배분해 팀원 5명의 작업 범위와 순서 정리</span></li>
+        </ul>
+        <a class="lnk" href="projects/keepsy.html">자세히 보기 →</a>&nbsp;&nbsp;&nbsp;<a class="lnk" href="#case">문제 해결 과정 보기 ↓</a>&nbsp;&nbsp;&nbsp;
+        <a class="lnk" href="https://github.com/tuktak-lab/Keepsy">GitHub ↗</a>
+      </div>
+    </article>
+
+    <article class="pr rev lms">
+      <div class="media pc ie">
+        <div class="bw2"><div class="bb"><i></i><i></i><i></i><span>ieum / home · 학습자</span></div><img src="assets/img/ieum-home.jpg" alt="IEUM 학습자 홈. 3D 마을에서 학습 영역으로 들어간다"></div>
+        <div class="bw2 b2"><div class="bb"><i></i><i></i><i></i><span>ieum / teacher · 이음쌤</span></div><img src="assets/img/ieum-teacher.jpg" alt="IEUM 이음쌤(교사) 화면. 배정된 학습자와 신호를 본다"></div>
+        <div class="kvs"><div>5<small>학습 영역</small></div><div>20<small>화면</small></div><div>24<small>API</small></div></div>
+      </div>
+      <div>
+        <p class="no">02</p>
+        <p class="kind">LMS · 학습 관리 시스템</p>
+        <h3>위기청소년 사회성 LMS, IEUM(이음)</h3>
+        <p class="meta">2026.11 · 팀 3명 (FE 1, BE 1, DB 1) · PM, 화면 설계, 프론트엔드 전체</p>
+        <p class="one">점수나 순위로 재기 어려운 사회성과 안전을 배우는 LMS입니다. 청소년은 상황을 연습하고 기록을 돌아보며, 이음쌤(교사)은 학습자의 기록과 위험 신호를 관리합니다.</p>
+        <div class="flow">
+          <div><b>학습</b><span>마음, 관계, 안전, 생활, 자립 5개 영역의 시나리오 연습과 감정 읽기</span></div>
+          <div><b>기록</b><span>점수 없이 연습 이력과 완료 시점을 남기는 내 학습 기록</span></div>
+          <div><b>관리</b><span>이음쌤이 담당 학습자, 받은 쪽지, 위험 신호를 확인하고 대응</span></div>
+        </div>
+        <ul>
+          <li><em>문제 정의</em><span>백엔드와 완료 기준을 completedAt으로 합의해 다시 한 연습에서도 완료 기록이 유지되게 수정</span></li>
+          <li><em>흐름 개선</em><span>시나리오 끝의 '했어요 기록' 단계를 없애고 결과 화면에서 자동으로 완료 저장</span></li>
+          <li><em>API 연동</em><span>화면별 직접 호출 대신 서비스 함수 계층을 택해 목업과 실서버를 바꿔 끼우며 API 24개 연결</span></li>
+          <li><em>화면 개발</em><span>학습자와 이음쌤 두 역할의 화면 20개, three.js 3D 마을 홈, Vercel 배포</span></li>
+        </ul>
+        <a class="lnk" href="projects/ieum.html">자세히 보기 →</a>&nbsp;&nbsp;&nbsp;<a class="lnk" href="https://github.com/pokachip-campus-calculator/IEUM">GitHub ↗</a>
+      </div>
+    </article>
+
+    <article class="pr">
+      <div class="media pc pi">
+        <div class="bw2"><div class="bb"><i></i><i></i><i></i><span>pinder / home</span></div><img src="assets/img/pinder-home.jpg" alt="pinder 홈 화면"></div>
+        <div class="bw2 b2"><div class="bb"><i></i><i></i><i></i><span>pinder / explore</span></div><img src="assets/img/pinder-explore.jpg" alt="pinder 여행지 탐색 지도 화면"></div>
+        <div class="kvs"><div>12<small>고친 실패 호출</small></div><div>9<small>Tour 단계</small></div></div>
+      </div>
+      <div>
+        <p class="no">03</p>
+        <h3>AI 여행 동선 서비스, pinder</h3>
+        <p class="meta">2026.09 · 팀 4명 · 커뮤니티, 모바일 화면, 온보딩</p>
+        <p class="one">여행 동선을 AI로 짜고 커뮤니티에서 나누는 서비스입니다.</p>
+        <ul>
+          <li><em>오류 처리</em><span>호출부마다 고치는 대신 공통 함수의 응답 확인을 고쳐 실패가 성공으로 보이던 호출 12곳 수정</span></li>
+          <li><em>성능 최적화</em><span>좋아요마다 전체 사진 원본을 다시 받던 응답에서 사진을 빼고 이미지 지연 로딩 적용</span></li>
+          <li><em>온보딩 설계</em><span>기능 61개 중 핵심 9단계만 골라 실제 화면 요소를 차례로 강조하는 Product Tour 구현</span></li>
+          <li><em>정책 설계</em><span>로그인이 필요한 행동을 모달 대신 로그인 화면 이동으로 통일해 3개 화면에 적용</span></li>
+        </ul>
+        <a class="lnk" href="projects/pinder.html">자세히 보기 →</a>&nbsp;&nbsp;&nbsp;<a class="lnk" href="https://github.com/team-hello-pj/pinder">GitHub ↗</a>
+      </div>
+    </article>
+
+    <article class="pr rev">
+      <div class="media t">
+        <div><div class="big">맛집로그</div><div class="sub">맛집 리뷰 Java 콘솔 프로그램</div></div>
+        <div class="nums"><div>6<small>실패 이유 enum</small></div><div>2겹<small>1인 1리뷰 보장</small></div></div>
+      </div>
+      <div>
+        <p class="no">04</p>
+        <h3>맛집 리뷰 Java 콘솔 프로그램, 맛집로그</h3>
+        <p class="meta">2026.10 · 팀 3명 · 리뷰 기능 담당 · Java, MySQL, JDBC, MVC</p>
+        <p class="one">가게를 찾아보고 리뷰를 남기는 콘솔 프로그램입니다.</p>
+        <ul>
+          <li><em>계층 설계</em><span>실패 이유 6가지를 Service가 enum으로 돌려주고 문구는 View가 정해 입출력 분리 유지</span></li>
+          <li><em>정합성</em><span>가게당 1인 1리뷰를 사전 확인과 DB UNIQUE 제약 두 겹으로 보장, 남의 리뷰는 WHERE 조건으로 차단</span></li>
+          <li><em>협업</em><span>같은 파일 충돌을 두 번 겪은 뒤 병합 전 git merge-tree로 충돌과 컴파일을 확인하는 습관 정착</span></li>
+        </ul>
+        <a class="lnk" href="projects/matjip.html">자세히 보기 →</a>&nbsp;&nbsp;&nbsp;<a class="lnk" href="https://github.com/pokachip-campus-calculator/foodreview">GitHub ↗</a>
+      </div>
+    </article>
+
+    <article class="pr">
+      <div class="media api">
+        <div class="gm">
+          <div class="bw2"><div class="bb"><i></i><i></i><i></i><span>the-last-record / title</span></div><img src="assets/img/lr-title.jpg" alt="THE LAST RECORD 타이틀 화면"></div>
+          <div class="bw2 b2"><div class="bb"><i></i><i></i><i></i><span>실제 실종자 정보 · API 키 없이 실행</span></div><img src="assets/img/lr-api.jpg" alt="실제 실종자 정보 화면. 공공 API에서 정보를 불러오지 못하면 안내 문구와 다시 시도 버튼을 보여 준다"></div>
+        </div>
+        <p class="ah">GET /api/missing-persons</p>
+        <div class="pipe">
+          <div class="nd"><b>게임 화면</b><span>엔딩 뒤 별도 화면</span></div>
+          <i>→</i>
+          <div class="nd on"><b>Route Handler</b><span>인증키는 서버 환경변수에만<br>응답 5분 캐시</span></div>
+          <i>→</i>
+          <div class="nd"><b>경찰청 Safe182</b><span>실종자 목록 6건</span></div>
+        </div>
+        <table class="codes">
+          <tr><th>상황</th><th>응답</th></tr>
+          <tr><td>정상 (result 00)</td><td>200 · 화면용 필드로 변환</td></tr>
+          <tr><td>호출 한도 초과 (80)</td><td>429 · RATE_LIMITED</td></tr>
+          <tr><td>필수값 누락 (99)</td><td>500 · BAD_REQUEST</td></tr>
+          <tr><td>그 밖의 결과 코드</td><td>502 · UPSTREAM_ERROR</td></tr>
+          <tr><td>연결 실패 · JSON 아님</td><td>502 · UNREACHABLE, INVALID</td></tr>
+          <tr><td>인증키 미설정</td><td>500 · SERVER_CONFIG_ERROR</td></tr>
+        </table>
+      </div>
+      <div>
+        <p class="no">05</p>
+        <h3>심리 추리 웹 게임, THE LAST RECORD</h3>
+        <p class="meta">2026.09 · 개인 프로젝트 · 기획, 프론트엔드, 공공 API 연동</p>
+        <p class="one">추리 게임이 끝나면 경찰청 안전Dream의 실제 실종자 정보를 별도 화면에서 보여 줍니다. 공공 API를 브라우저에서 바로 부르지 않고 서버 쪽 Route Handler로 감싸 연결했습니다.</p>
+        <ul>
+          <li><em>API 연동</em><span>경찰청 Safe182 API를 Next.js Route Handler로 감싸 인증키를 브라우저에 노출하지 않음</span></li>
+          <li><em>오류 처리</em><span>결과 코드와 통신 실패를 오류 6종으로 나눠 상태 코드를 구분, 화면은 한도 초과와 일반 실패 문구를 따로 안내</span></li>
+          <li><em>데이터 변환</em><span>날짜 8자리와 base64 사진 등 원본 필드를 화면용 모델로 바꾸고, 5분 캐시로 반복 호출 감소</span></li>
+          <li><em>기획 판단</em><span>실제 실종자 정보를 엔딩에서 떼어 별도 화면으로 분리해 허구와 현실을 구분</span></li>
+        </ul>
+        <a class="lnk" href="projects/the-last-record.html">자세히 보기 →</a>&nbsp;&nbsp;&nbsp;
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.case{padding:96px 0}
+.case .hd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:2px solid #000;padding-bottom:20px}
+.case .hd h2{margin:0;font:800 clamp(26px,3.4vw,36px)/1.2 Pretendard,"Sora",sans-serif;letter-spacing:-.02em}
+.case .hd p{margin:6px 0 0;color:var(--mute)}
+.pill{border:1.5px solid #000;border-radius:999px;padding:8px 20px;font:700 13px Pretendard,sans-serif;white-space:nowrap}
+.cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cs>div{padding:28px 0}
+.cs>div:first-child{padding-right:32px;border-right:1px solid var(--line)}
+.cs>div:last-child{padding-left:32px}
+.cs h3{margin:0 0 14px;font:700 19px Pretendard,sans-serif}
+.cs dl{margin:0}
+.cs dt{font-weight:700;margin-top:12px}
+.cs dd{margin:2px 0 0;color:var(--mute)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;padding:12px 0 12px 44px;position:relative;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font:700 13px "Sora",sans-serif}
+.steps b{display:block}
+.steps span{color:var(--mute);font-size:15px}
+.steps .x b{text-decoration:line-through;text-decoration-thickness:1.5px}
+.res{border-top:2px solid #000;margin-top:8px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.4em;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bar .tr{height:22px;position:relative;background:#f0f0f0}
+.bar .tr i{position:absolute;inset:0 auto 0 0;background:#bdbdbd}
+.bar .tr b{position:absolute;inset:0 auto 0 0;background:#000}
+.bar .v{font:700 14px "Sora",sans-serif;text-align:right}
+.lgd{display:flex;gap:18px;font-size:13px;color:var(--mute);margin:10px 0 0}
+.lgd span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:#bdbdbd}
+.lgd span+span::before{background:#000}
+pre.code{overflow-x:auto;background:#1b1b1b;color:#e8e8e8;padding:20px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:16px 0 0;border-radius:4px;white-space:pre}
+pre.code .c{color:#9a9a9a}
+.lesson{margin:0;padding:0 0 0 18px;color:var(--mute)}
+.lesson li{margin:6px 0}
+.lesson b{color:var(--ink)}
+@media(max-width:820px){.cs{grid-template-columns:minmax(0,1fr)}.cs>div:first-child{padding-right:0;border-right:0;border-bottom:1px solid var(--line)}.cs>div:last-child{padding-left:0}.bar{grid-template-columns:7em minmax(0,1fr) 6em}}
+</style>
+<section class="case" id="case">
+  <div class="wrap">
+    <div class="hd">
+      <div><h2>주요 프로젝트 · Keepsy</h2><p>번들을 줄여도 그대로였던 점수, 원인은 그리기를 막는 폰트와 로딩 덮개였다</p></div>
+      <span class="pill">문제 해결 · 첫 화면 성능</span>
+    </div>
+    <div class="cs">
+      <div>
+        <h3>문제 정의</h3>
+        <dl>
+          <dt>현상</dt><dd>로그인 첫 화면이 0~3.5초 동안 비어 있고, 4.6초에 뜬 로그인 화면을 5.8초에 LOADING 화면이 다시 덮음. 로그인 측정 10회 모두에서 LOADING 프레임 확인</dd>
+          <dt>원인</dt><dd>Google Fonts CSS 2개가 렌더링을 막았고, 로딩 화면이 첫 방문 때 폰트 로딩과 window load 이벤트까지 기다림. LCP 5.0초 중 4,450ms가 요소 렌더링 지연</dd>
+          <dt>측정 조건</dt><dd>Lighthouse 12.8 CLI, 모바일 에뮬레이션, Slow 4G와 CPU 4배 감속(devtools 방식), 운영 빌드를 로컬 정적 서버로 띄워 버전을 번갈아 5회씩 측정한 중앙값</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>결과</h3>
+        <div class="res" id="bars"></div>
+        <div class="lgd"><span>출발점</span><span>최종 (로딩 화면 수정 + 폰트 CSS 비동기)</span></div>
+      </div>
+    </div>
+    <div class="cs" style="border-top:1px solid var(--line)">
+      <div>
+        <h3>해결 과정</h3>
+        <ol class="steps">
+          <li><b>영어 사전 분리</b><span>정적 import를 동적 import로 바꿔 첫 JS 230.9KB에서 203.9KB. 다만 시간 지표는 측정 오차 안에서만 움직임</span></li>
+          <li><b>측정 방식 교체</b><span>기본값인 simulated 방식이 모델 추정값을 바꿔 결과 방향을 뒤집는 것을 발견하고, 실제로 느린 조건을 거는 devtools 방식으로 다시 측정</span></li>
+          <li><b>로딩 화면이 폰트를 기다리지 않게 수정</b><span>화면을 열며 시작한 조회만 기다리도록 +5 −11줄 변경</span></li>
+          <li class="x"><b>폰트 CSS 비동기만 적용</b><span>FCP는 절반이 됐지만 필름스트립에서 폼이 더 늦게 보여 되돌림</span></li>
+          <li><b>로딩 화면은 hydration 뒤에만 + 폰트 CSS 비동기</b><span>next/font와 비교. next/font는 랜딩에서 한글 폰트가 배경 이미지와 대역폭을 나눠 써 LCP 8.94초로 더 느려 고르지 않음</span></li>
+        </ol>
+      </div>
+      <div>
+        <h3>핵심 코드</h3>
+<pre class="code"><span class="c">// LoadingScreen.tsx: 폰트와 load 이벤트를 기다리던 조건 삭제</span>
+- if (first) void Promise.all([document.fonts.ready, pageLoaded()])
+-   .finally(() => (pageReady = true));
+- const busy = !pageReady || started > settled;
++ const busy = started > settled;
+
+<span class="c">// layout.tsx: 폰트 CSS를 print로 받은 뒤 all로 바꿔 차단 해제</span>
+&lt;link rel="stylesheet" href={href} media="print" data-font-css /&gt;</pre>
+        <h3 style="margin-top:28px">시사점</h3>
+        <ul class="lesson">
+          <li><b>점수 하나를 믿지 않습니다.</b> 측정 방식만 바꿔도 결과의 방향이 뒤집혔습니다.</li>
+          <li><b>버전을 번갈아 잽니다.</b> 측정 중 PC 상태가 바뀌어, 한쪽만 영향을 받지 않게 했습니다.</li>
+          <li><b>남은 문제</b> TBT가 로그인 3ms에서 241ms로 늘었고, 폰트가 바뀌는 순간(FOUT)이 더 눈에 띕니다. 다음 단계는 LCP 이미지 우선순위 지정과 font-display 조정입니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.core{padding:40px 0 96px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:stretch}
+.cd{border:1px solid #cfcfcf;border-radius:10px;padding:30px 26px;text-align:center;background:#fff;box-shadow:0 2px 0 #e6e6e6}
+.cd.on{background:#000;color:#fff;border-color:#000}
+.cd .n{width:52px;height:52px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;margin:0 auto 18px;font:800 18px "Sora",sans-serif}
+.cd p{margin:0 0 18px;font-size:15px;color:var(--mute)}
+.cd.on p{color:#cfcfcf}
+.cd hr{width:44px;border:0;border-top:1.5px solid currentColor;margin:0 auto 16px}
+.cd h3{margin:0 0 4px;font:700 17px Pretendard,sans-serif}
+.cd small{font:600 13px "Sora",Pretendard,sans-serif;color:var(--mute)}
+.cd.on small{color:#bdbdbd}
+@media(max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="core">
+  <div class="wrap">
+    <h2 class="sec">My <b>Strength</b></h2>
+    <div class="cards">
+      <div class="cd"><div class="n">01</div><p>필름스트립과 LCP 분해로 병목을 좁혀 로그인 FCP 4.18초에서 1.89초. pinder에서는 공통 함수 한 곳을 고쳐 실패가 성공으로 보이던 호출 12곳 수정</p><hr><h3>측정으로 원인을 좁힌다</h3><small>Keepsy · pinder</small></div>
+      <div class="cd on"><div class="n">02</div><p>백엔드와 완료 기준을 completedAt으로 합의하고, 로그인이 필요한 행동을 로그인 화면 이동 하나로 통일해 3개 화면에 적용</p><hr><h3>기준과 정책을 팀과 맞춘다</h3><small>IEUM · pinder</small></div>
+      <div class="cd"><div class="n">03</div><p>세 팀 프로젝트에서 PM을 함께 맡아 결정 사항을 기록하고 이슈를 나눠 배분. 블로그에 회고와 측정 조건을 115편 기록</p><hr><h3>문서로 남겨 함께 간다</h3><small>Keepsy · 블로그</small></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{padding:24px 0 96px}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+form{display:grid;gap:14px}
+input,textarea{width:100%;border:1.5px solid #000;padding:12px 14px;font:16px Pretendard,sans-serif;background:#fff;color:#000;border-radius:2px}
+textarea{min-height:120px;resize:vertical}
+.frow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.frow .ib{width:44px;height:44px;border:1.5px solid #000;display:grid;place-items:center;text-decoration:none}
+.frow .ib:hover{background:#000;color:#fff}
+.note{font-size:13px;color:var(--mute);min-height:1.2em;margin:0}
+.contact h2{font:400 clamp(30px,4vw,44px)/1.2 "Sora",Pretendard,sans-serif;margin:0 0 16px;letter-spacing:-.02em}
+.contact h2 b{font-weight:800}
+.contact h2 .outline{-webkit-text-stroke:1.4px #000}
+.contact p.d{color:var(--mute);margin:0 0 24px}
+.contact .ad{font:700 clamp(18px,2.2vw,22px)/1.6 "Sora",Pretendard,sans-serif}
+.contact .ad a{text-decoration:none}
+.contact .ad a:hover{text-decoration:underline}
+@media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}.contact .txt{order:-1}}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <form id="f">
+      <input id="fn" name="name" placeholder="이름 / 회사" autocomplete="name">
+      <input id="fe" name="email" type="email" placeholder="회신받을 이메일" autocomplete="email">
+      <textarea id="fm" name="msg" placeholder="남기실 내용"></textarea>
+      <div class="frow">
+        <button class="btn" type="submit">메일로 보내기</button>
+        <a class="ib" href="https://github.com/yoosoo2217" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 015 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg></a>
+        <a class="ib" href="https://yoosoo2217.github.io/my-blog" aria-label="블로그"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg></a>
+      </div>
+      <p class="note" id="note"></p>
+    </form>
+    <div class="txt">
+      <h2>Let's <span class="outline">talk</span> for<br><b>Something special</b></h2>
+      <p class="d">사용자가 매일 여는 서비스의 첫 화면과 흐름을 함께 다듬을 팀을 찾고 있습니다.</p>
+      <div class="ad">
+        <a href="mailto:yoosoo051111@gmail.com">yoosoo051111@gmail.com</a><br>
+        <a href="https://github.com/yoosoo2217">github.com/yoosoo2217</a><br>
+        <a href="https://yoosoo2217.github.io/my-blog">yoosoo2217.github.io/my-blog</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:#000;color:#fff}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;height:72px;gap:16px;flex-wrap:wrap}
+footer .logo i{background:#fff}
+footer small{font:600 13px "Sora",sans-serif;color:#cfcfcf}
+</style>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Yoosoo</a>
+    <small>© 2026 박유수 · Frontend Developer</small>
+  </div>
+</footer>
+
+<script>
+{
+
+  const bars=[["로그인 FCP",4.18,1.89,"s"],["로그인 폼 표시",4.5,2.4,"s"],["랜딩 FCP",4.64,2.33,"s"],["랜딩 Speed Index",5.02,3.72,"s"]];
+  const mx=5.2;
+  document.getElementById('bars').innerHTML=bars.map(([n,a,b,u])=>`<div class="bar"><span>${n}</span><div class="tr"><i style="width:${a/mx*100}%"></i><b style="width:${b/mx*100}%"></b></div><span class="v">${a}→${b}${u}</span></div>`).join('')
+    +`<div class="bar"><span>로그인 점수</span><div class="tr"><b style="width:93%"></b><i style="width:76%;height:6px;top:auto;bottom:-3px;background:#bdbdbd"></i></div><span class="v">76→93</span></div>`;
+
+  const f=document.getElementById('f');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const n=document.getElementById('fn').value.trim(),em=document.getElementById('fe').value.trim(),m=document.getElementById('fm').value.trim();
+    const body=`${m}\n\n- ${n}${em?' ('+em+')':''}`;
+    location.href=`mailto:yoosoo051111@gmail.com?subject=${encodeURIComponent('[포트폴리오] '+(n||'문의'))}&body=${encodeURIComponent(body)}`;
+    document.getElementById('note').textContent='메일 앱이 열리지 않으면 yoosoo051111@gmail.com 으로 직접 보내 주세요.';
+  });
+}
+</script>
+<script src="assets/skills.js"></script>
+</body>
+</html>

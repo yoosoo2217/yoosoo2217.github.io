@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE LAST RECORD | 박유수</title>
+<meta name="description" content="추리 게임이 끝나면 경찰청 안전Dream의 실제 실종자 정보를 별도 화면에서 보여 줍니다.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><i></i>yoosoo's portfolio</a>
+    <nav aria-label="주요 메뉴"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../projects/index.html" aria-current=page>Projects</a></li><li><a href="../about/index.html">About</a></li><li><a class="ext" href="https://yoosoo2217.github.io/my-blog/">Tech Blog</a></li><li><a class="ext" href="https://github.com/yoosoo2217">GitHub</a></li></ul></nav>
+  </div>
+</header>
+<main>
+
+<section class="ph"><div class="wrap narrow">
+  <p class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Projects</a> / THE LAST RECORD</p>
+  <span class="kind">개인 프로젝트 · 웹 게임</span>
+  <h1>심리 추리 웹 게임, THE LAST RECORD</h1>
+  <p class="lead">추리 게임이 끝나면 경찰청 안전Dream의 실제 실종자 정보를 별도 화면에서 보여 줍니다.</p>
+  <dl class="facts"><div><dt>기간</dt><dd>2026.09</dd></div><div><dt>팀</dt><dd>1인</dd></div><div><dt>역할</dt><dd>기획, 프론트엔드, 공공 API 연동</dd></div><div><dt>기술</dt><dd>Next.js, TypeScript, Route Handler, Safe182 API</dd></div></dl>
+</div></section>
+<section class="sec" style="padding-top:8px"><div class="wrap narrow">
+
+<div class="shots">
+  <figure><div class="bw"><div class="bb"><i></i><i></i><i></i><span>the-last-record / title</span></div><img src="../assets/img/lr-title.jpg" alt="THE LAST RECORD 타이틀 화면" loading="lazy"></div><figcaption>타이틀 화면</figcaption></figure>
+  <figure><div class="bw"><div class="bb"><i></i><i></i><i></i><span>실제 실종자 정보 · API 키 없이 실행</span></div><img src="../assets/img/lr-api.jpg" alt="실제 실종자 정보 화면. 정보를 불러오지 못하면 안내 문구와 다시 시도 버튼을 보여 준다" loading="lazy"></div><figcaption>실제 실종자 정보 화면 (API 키 없이 실행한 상태)</figcaption></figure>
+</div>
+<div class="nums"><div>6<small>오류 종류</small></div><div>5분<small>응답 캐시</small></div><div>12<small>게임 단계</small></div></div>
+<div class="body">
+<h2>공공 API 연결 구조</h2>
+<div class="api">
+  <p class="ah">GET /api/missing-persons</p>
+  <div class="pipe">
+    <div class="nd"><b>게임 화면</b><span>엔딩 뒤 별도 화면</span></div><i>→</i>
+    <div class="nd on"><b>Route Handler</b><span>인증키는 서버 환경변수에만<br>응답 5분 캐시</span></div><i>→</i>
+    <div class="nd"><b>경찰청 Safe182</b><span>실종자 목록 6건</span></div>
+  </div>
+  <table class="codes">
+    <tr><th>상황</th><th>응답</th></tr>
+    <tr><td>정상 (result 00)</td><td>200 · 화면용 필드로 변환</td></tr>
+    <tr><td>호출 한도 초과 (80)</td><td>429 · RATE_LIMITED</td></tr>
+    <tr><td>필수값 누락 (99)</td><td>500 · BAD_REQUEST</td></tr>
+    <tr><td>그 밖의 결과 코드</td><td>502 · UPSTREAM_ERROR</td></tr>
+    <tr><td>연결 실패 · JSON 아님</td><td>502 · UNREACHABLE, INVALID</td></tr>
+    <tr><td>인증키 미설정</td><td>500 · SERVER_CONFIG_ERROR</td></tr>
+  </table>
+</div>
+<h2>맡은 일</h2>
+<ul class="work">
+  <li><em>API 연동</em><span>경찰청 Safe182 API를 Next.js Route Handler로 감싸 인증키를 브라우저에 노출하지 않음</span></li>
+  <li><em>오류 처리</em><span>결과 코드와 통신 실패를 오류 6종으로 나눠 상태 코드를 구분, 화면은 한도 초과와 일반 실패 문구를 따로 안내</span></li>
+  <li><em>데이터 변환</em><span>날짜 8자리와 base64 사진 등 원본 필드를 화면용 모델로 바꾸고, 5분 캐시로 반복 호출 감소</span></li>
+  <li><em>기획 판단</em><span>실제 실종자 정보를 엔딩에서 떼어 별도 화면으로 분리해 허구와 현실을 구분</span></li>
+</ul>
+</div>
+
+<div class="readmore"><a class="btn line" href="https://yoosoo2217.github.io/my-blog/the-last-record.html">블로그 · THE LAST RECORD ↗</a></div>
+<nav class="pnav" aria-label="다른 프로젝트"><a href="matjip.html"><small>← 이전 프로젝트</small><b>맛집로그</b></a><span></span></nav>
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><i></i>Yoosoo</a>
+    <small>© 2026 박유수 · Frontend Developer</small>
+  </div>
+</footer>
+</body>
+</html>
