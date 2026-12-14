@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -35,26 +35,23 @@
 </div>
 <div class="nums"><div><s>4.18s</s>1.89s<small>로그인 FCP</small></div><div><s>230.9</s>203.9KB<small>첫 화면 JS</small></div><div><s>76</s>93<small>Lighthouse (로그인)</small></div></div>
 <div class="body">
-<h2>맡은 일</h2>
-<ul class="work">
-  <li><em>성능 최적화</em><span>next/font 대신 폰트 CSS 비동기 로딩을 택하고 로딩 덮개를 고쳐 로그인 FCP 4.18초에서 1.89초</span></li>
-  <li><em>번들 최적화</em><span>첫 화면에 쓰지 않는 영어 사전을 동적 import로 분리해 첫 JS 230.9KB에서 203.9KB</span></li>
-  <li><em>측정 설계</em><span>같은 조건에서 버전을 번갈아 5회씩 측정해 Lighthouse 점수 76에서 93 확인</span></li>
-  <li><em>프로젝트 관리</em><span>팀 결정 사항을 기록하고 이슈를 나눠 배분해 팀원 5명의 작업 범위와 순서 정리</span></li>
-</ul>
+<h2>프로젝트 소개</h2>
+<p>뷰티샵이 고객 정보를 한곳에 모아 관리하고, 재방문 흐름을 분석하는 CRM 웹 앱입니다. 백엔드 3명, 프론트엔드 2명으로 만들었고, 시연은 고객 3,000명 데이터로 했습니다.</p>
+<p>저는 PM으로서 팀 결정 사항을 기록하고 이슈를 나눠 배분해 5명의 작업 범위와 순서를 정리했습니다. 프론트엔드에서는 로그인과 랜딩 화면, 즉 사용자가 처음 보는 화면의 성능을 맡았습니다.</p>
 
-<h2>문제 해결 · 첫 화면 성능</h2>
-<h3>문제 정의</h3>
-<p><b>현상.</b> 로그인 첫 화면이 0~3.5초 동안 비어 있고, 4.6초에 뜬 로그인 화면을 5.8초에 LOADING 화면이 다시 덮었습니다. 로그인 측정 10회 모두에서 LOADING 프레임을 확인했습니다.</p>
-<p><b>원인.</b> Google Fonts CSS 2개가 렌더링을 막았고, 로딩 화면이 첫 방문 때 폰트 로딩과 window load 이벤트까지 기다렸습니다. LCP 5.0초 중 4,450ms가 요소 렌더링 지연이었습니다.</p>
-<p><b>측정 조건.</b> Lighthouse 12.8 CLI, 모바일 에뮬레이션, Slow 4G와 CPU 4배 감속(devtools 방식), 운영 빌드를 로컬 정적 서버로 띄워 버전을 번갈아 5회씩 측정한 중앙값입니다.</p>
-<h3>해결 과정</h3>
+<h2><small>문제 01</small>로그인 화면이 4초 넘게 비어 있다가, LOADING 화면이 다시 덮었다</h2>
+<ul class="work">
+  <li><em>상황</em><span>로그인 첫 화면이 0~3.5초 동안 비어 있었습니다. 4.6초에 로그인 화면이 떴는데, 5.8초에 LOADING 화면이 다시 덮었습니다. 로그인 측정 10회 모두에서 LOADING 프레임이 나왔습니다.</span></li>
+  <li><em>원인</em><span>Google Fonts CSS 2개가 렌더링을 막았고, 로딩 화면은 첫 방문 때 폰트 로딩과 window load 이벤트가 끝날 때까지 기다렸습니다. LCP 5.0초 가운데 4,450ms가 요소 렌더링 지연이었습니다.</span></li>
+  <li><em>해결</em><span>로딩 화면은 화면을 열며 시작한 조회만 기다리도록 고쳤습니다(+5 −11줄). 폰트 CSS는 print로 받은 뒤 all로 바꿔 렌더링을 막지 않게 했습니다.</span></li>
+  <li><em>결과</em><span>로그인 FCP는 4.18초에서 1.89초로, 폼이 보이는 시점은 4.5초에서 2.4초로 줄었습니다. Lighthouse 로그인 점수는 76에서 93이 됐습니다.</span></li>
+</ul>
+<h3>시도한 순서</h3>
 <ol class="steps">
-  <li><b>영어 사전 분리</b><span>정적 import를 동적 import로 바꿔 첫 JS 230.9KB에서 203.9KB. 다만 시간 지표는 측정 오차 안에서만 움직임</span></li>
-  <li><b>측정 방식 교체</b><span>기본값인 simulated 방식이 모델 추정값을 바꿔 결과 방향을 뒤집는 것을 발견하고, 실제로 느린 조건을 거는 devtools 방식으로 다시 측정</span></li>
-  <li><b>로딩 화면이 폰트를 기다리지 않게 수정</b><span>화면을 열며 시작한 조회만 기다리도록 +5 −11줄 변경</span></li>
-  <li class="x"><b>폰트 CSS 비동기만 적용</b><span>FCP는 절반이 됐지만 필름스트립에서 폼이 더 늦게 보여 되돌림</span></li>
-  <li><b>로딩 화면은 hydration 뒤에만 + 폰트 CSS 비동기</b><span>next/font와 비교. next/font는 랜딩에서 한글 폰트가 배경 이미지와 대역폭을 나눠 써 LCP 8.94초로 더 느려 고르지 않음</span></li>
+  <li><b>로딩 화면이 폰트를 기다리지 않게 수정</b><span>화면을 열며 시작한 조회만 기다리도록 변경</span></li>
+  <li class="x"><b>폰트 CSS 비동기만 적용</b><span>FCP는 절반이 됐지만, 필름스트립에서 보니 폼이 오히려 더 늦게 보여 되돌림</span></li>
+  <li class="x"><b>next/font로 교체</b><span>랜딩에서 한글 폰트가 배경 이미지와 대역폭을 나눠 써 LCP 8.94초로 더 느려져 고르지 않음</span></li>
+  <li><b>로딩 화면은 hydration 뒤에만 + 폰트 CSS 비동기</b><span>최종안으로 채택</span></li>
 </ol>
 <h3>결과</h3>
 <div class="bars">
@@ -73,11 +70,28 @@
 
 <span class="c">// layout.tsx: 폰트 CSS를 print로 받은 뒤 all로 바꿔 차단 해제</span>
 &lt;link rel="stylesheet" href={href} media="print" data-font-css /&gt;</pre>
-<h3>시사점</h3>
+
+<h2><small>문제 02</small>측정 방식만 바꿨는데, 개선 결과의 방향이 뒤집혔다</h2>
+<ul class="work">
+  <li><em>상황</em><span>같은 코드를 측정해도 결과가 좋아졌다가 나빠졌다가 했습니다. 측정하는 동안 PC 상태도 바뀌었습니다.</span></li>
+  <li><em>원인</em><span>Lighthouse 기본값인 simulated 방식은 실제로 느리게 돌리지 않고 모델로 추정합니다. 이 추정값이 바뀌면서 결과의 방향이 뒤집혔습니다.</span></li>
+  <li><em>해결</em><span>실제로 느린 조건을 거는 devtools 방식으로 바꿨습니다. 조건은 Lighthouse 12.8 CLI, 모바일 에뮬레이션, Slow 4G, CPU 4배 감속입니다. 운영 빌드를 로컬 정적 서버로 띄우고, 두 버전을 번갈아 5회씩 재서 중앙값을 썼습니다.</span></li>
+  <li><em>결과</em><span>PC 상태가 바뀌어도 한쪽 버전만 영향을 받지 않게 됐고, 위의 모든 수치를 이 방식으로 다시 확인했습니다.</span></li>
+</ul>
+
+<h2><small>문제 03</small>첫 화면 JS에 쓰지 않는 영어 사전이 들어 있었다</h2>
+<ul class="work">
+  <li><em>상황</em><span>첫 화면에서 받는 JS가 230.9KB였습니다.</span></li>
+  <li><em>원인</em><span>첫 화면에서 쓰지 않는 영어 사전을 정적 import로 불러오고 있었습니다.</span></li>
+  <li><em>해결</em><span>정적 import를 동적 import로 바꿔 필요할 때만 불러오게 했습니다.</span></li>
+  <li><em>결과</em><span>첫 JS가 203.9KB로 줄었습니다. 다만 시간 지표는 측정 오차 안에서만 움직여서, 체감 속도의 원인은 따로 있다고 판단하고 문제 01로 넘어갔습니다.</span></li>
+</ul>
+
+<h2>남은 문제</h2>
 <ul>
-  <li><b>점수 하나를 믿지 않습니다.</b> 측정 방식만 바꿔도 결과의 방향이 뒤집혔습니다.</li>
-  <li><b>버전을 번갈아 잽니다.</b> 측정 중 PC 상태가 바뀌어, 한쪽만 영향을 받지 않게 했습니다.</li>
-  <li><b>남은 문제.</b> TBT가 로그인 3ms에서 241ms로 늘었고, 폰트가 바뀌는 순간(FOUT)이 더 눈에 띕니다. 다음 단계는 LCP 이미지 우선순위 지정과 font-display 조정입니다.</li>
+  <li>TBT가 로그인에서 3ms에서 241ms로 늘었습니다.</li>
+  <li>폰트가 바뀌는 순간(FOUT)이 더 눈에 띕니다.</li>
+  <li>다음 단계는 LCP 이미지 우선순위 지정과 font-display 조정입니다.</li>
 </ul>
 </div>
 

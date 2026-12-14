@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -31,11 +31,46 @@
 
 <div class="nums"><div>6<small>실패 이유 enum</small></div><div>2겹<small>1인 1리뷰 보장</small></div></div>
 <div class="body">
-<h2>맡은 일</h2>
+<h2>프로젝트 소개</h2>
+<p>맛집 정보와 후기가 여러 곳에 흩어져 있어 한곳에서 비교하기 어렵다는 문제에서 출발했습니다. 가게를 등록하고 별점과 리뷰를 남기면, 가게별 평균 별점을 보여 주는 Java 콘솔 프로그램입니다. 한 사람이 평점을 부풀리지 못하도록 가게당 1인 1리뷰로 제한했습니다.</p>
+<p>3명이 회원, 맛집, 리뷰 테이블을 하나씩 맡았고, 저는 리뷰 기능(리뷰 작성, 맛집 상세 조회, 내 리뷰 수정·삭제)을 맡았습니다. 구조는 View, Controller, Service, DAO로 나눈 MVC입니다.</p>
+
+<h2><small>문제 01</small>리뷰가 실패하는 이유는 6가지인데, Service는 화면에 출력할 수 없었다</h2>
 <ul class="work">
-  <li><em>계층 설계</em><span>실패 이유 6가지를 Service가 enum으로 돌려주고 문구는 View가 정해 입출력 분리 유지</span></li>
-  <li><em>정합성</em><span>가게당 1인 1리뷰를 사전 확인과 DB UNIQUE 제약 두 겹으로 보장, 남의 리뷰는 WHERE 조건으로 차단</span></li>
-  <li><em>협업</em><span>같은 파일 충돌을 두 번 겪은 뒤 병합 전 git merge-tree로 충돌과 컴파일을 확인하는 습관 정착</span></li>
+  <li><em>상황</em><span>리뷰 작성은 별점 범위 오류, 빈 내용, 이미 쓴 리뷰, 없는 가게, DB 오류처럼 실패하는 경우가 많았습니다. 그런데 팀 규칙상 Service는 System.out으로 입출력을 할 수 없었습니다.</span></li>
+  <li><em>해결</em><span>Service가 결과를 enum(WriteResult)으로 돌려주고, 사용자에게 보여 줄 문구는 View가 정하게 했습니다.</span></li>
+  <li><em>결과</em><span>계층 규칙을 지키면서도 실패 이유 6가지를 화면까지 구분해 전달할 수 있었습니다.</span></li>
+</ul>
+<pre class="code"><span class="c">// ReviewService: 실패 이유를 enum으로 돌려준다. 문구는 View가 정한다</span>
+public enum WriteResult {
+    SUCCESS, INVALID_INPUT, INVALID_RATING, ALREADY_REVIEWED, RESTAURANT_NOT_FOUND, DB_ERROR
+}</pre>
+
+<h2><small>문제 02</small>중복 확인만으로는 1인 1리뷰를 지킬 수 없었다</h2>
+<ul class="work">
+  <li><em>상황</em><span>저장하기 전에 '이미 쓴 리뷰인지'를 확인해도, 확인과 저장 사이에 같은 리뷰가 들어올 수 있었습니다. 수정과 삭제에서는 남의 리뷰를 고치지 못하게 막아야 했습니다.</span></li>
+  <li><em>해결</em><span>사전 확인에 더해 review 테이블의 (회원, 맛집) 쌍에 UNIQUE 제약을 걸었습니다. 저장할 때 중복 오류(1062)가 나면 '이미 쓴 리뷰'로, 참조할 가게가 없다는 오류(1452)가 나면 '없는 가게'로 바꿔 돌려줬습니다. 수정·삭제 SQL에는 WHERE에 member_id를 함께 걸었습니다.</span></li>
+  <li><em>결과</em><span>1인 1리뷰가 코드와 DB 두 겹으로 보장됩니다. 남의 리뷰를 고치려 하면 반영된 행이 0이 되어, 그 숫자 하나로 '내 리뷰가 맞는지'까지 판단합니다.</span></li>
+</ul>
+
+<h2><small>문제 03</small>'충돌 없음'을 확인하고 올렸는데, 올리고 나니 충돌이 났다</h2>
+<ul class="work">
+  <li><em>상황</em><span>메뉴 분기를 모아 둔 MainController.java 한 파일에서 PR 충돌을 두 번 겪었습니다.</span></li>
+  <li><em>원인</em><span>담당자가 다른 줄들이 서로 붙어 있었습니다. 첫 번째는 저와 팀원이 같은 위치에 필드를 하나씩 추가했고, 두 번째는 팀원이 case 1과 case 3을, 제가 case 2를 바꿨습니다. Git은 붙어 있는 줄을 여러 명이 고치면 기능이 달라도 충돌로 봅니다. 그리고 확인한 뒤에 다른 PR이 먼저 합쳐지면 그 확인은 더 이상 유효하지 않았습니다.</span></li>
+  <li><em>해결</em><span>첫 번째는 양쪽 변경을 모두 남기고, 두 번째는 줄마다 어느 쪽을 남길지 골랐습니다. 이후에는 병합 직전에 git merge-tree로 충돌과 컴파일을 다시 확인했습니다.</span></li>
+  <li><em>결과</em><span>병합 직전 확인이 습관이 됐습니다. 충돌은 코드보다 파일을 나누는 방식의 문제일 때가 많다는 것을 알게 됐습니다.</span></li>
+</ul>
+
+<h2><small>문제 04</small>IDE에서 실행하면 콘솔의 한글이 깨졌다</h2>
+<ul class="work">
+  <li><em>해결</em><span>팀에서 build.gradle에 UTF-8 설정을 넣어 ./gradlew run에서는 해결했습니다. IDE에서는 VM 옵션(-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8)을 직접 넣어야 해서 README에 적어 두었습니다.</span></li>
+</ul>
+
+<h2>남은 문제</h2>
+<ul>
+  <li>선택 기능 8개 중 2개만 구현했습니다. 비밀번호는 아직 해시 없이 그대로 저장합니다.</li>
+  <li>평균 별점은 상세 조회에서만 보입니다. 목록 SQL에도 같은 집계를 붙일 계획입니다.</li>
+  <li>MainController의 메뉴 분기를 기능별로 나눠, 같은 파일을 동시에 고치지 않게 할 계획입니다.</li>
 </ul>
 </div>
 
