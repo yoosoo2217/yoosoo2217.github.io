@@ -1,6 +1,6 @@
 # yoosoo2217.github.io
 
-프론트엔드 개발자 박유수의 포트폴리오 사이트입니다.
+프론트엔드에 가까운 프로덕트 엔지니어 박유수의 포트폴리오 사이트입니다.
 
 - Home: `index.html`
 - Projects: `projects/`
