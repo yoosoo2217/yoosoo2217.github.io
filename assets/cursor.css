@@ -1,0 +1,6 @@
+/* Pixel cursors, same as the blog (my-blog/_sass/_polish.scss): arrow by default, hand on anything clickable.
+   The first declaration is the fallback for browsers without image-set; the second is sharp on 2x screens.
+   Hand uses !important because some components (cards.js, skills.js) inject their own cursor:pointer later. */
+html{cursor:url(img/cursors/arrow.png) 0 0,default;cursor:-webkit-image-set(url(img/cursors/arrow.png) 1x,url(img/cursors/arrow@2x.png) 2x) 0 0,default}
+a[href],button:not(:disabled),summary,select,label[for],[role="button"],input[type="button"],input[type="submit"],input[type="checkbox"],input[type="radio"],input[type="range"],.pr[data-href],.deck-stage{cursor:url(img/cursors/hand.png) 5 0,pointer!important;cursor:-webkit-image-set(url(img/cursors/hand.png) 1x,url(img/cursors/hand@2x.png) 2x) 5 0,pointer!important}
+input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea{cursor:text}
