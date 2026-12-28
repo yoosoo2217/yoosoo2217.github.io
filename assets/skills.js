@@ -7,20 +7,21 @@
     ieum: "IEUM · 청소년 사회성 LMS",
     pinder: "pinder · AI 여행 동선",
     matjip: "맛집로그 · Java 콘솔",
-    "the-last-record": "THE LAST RECORD · 추리 웹 게임"
+    "the-last-record": "THE LAST RECORD · 추리 웹 게임",
+    fory: "FORY · 코딩 교육 게임"
   };
   var SK = [
-    { ic: "TS", nm: "TypeScript", use: ["keepsy", "ieum", "pinder", "the-last-record"], note: "웹 프로젝트 4개 모두 TypeScript로 작성했어요." },
+    { ic: "TS", nm: "TypeScript", use: ["keepsy", "ieum", "pinder", "the-last-record"], note: "React로 만든 웹 프로젝트 4개를 모두 TypeScript로 작성했어요." },
     { ic: "R", nm: "React", use: ["keepsy", "ieum", "pinder", "the-last-record"], note: "주력 기술이에요. IEUM에서는 학습자와 교사 화면 20개를 만들었어요." },
     { ic: "N", nm: "Next.js", use: ["keepsy", "pinder", "the-last-record"], note: "Keepsy에서 정적 빌드의 첫 화면 성능을 개선했고, THE LAST RECORD에서 Route Handler로 공공 API를 감쌌어요." },
-    { ic: "V", nm: "Vite", use: ["ieum"], note: "IEUM 프론트엔드를 Vite로 구성했어요." },
+    { ic: "V", nm: "Vite", use: ["ieum", "fory"], note: "IEUM 프론트엔드를 Vite로 구성했고, FORY를 Vite와 순수 JavaScript 모듈로 나눴어요." },
     { ic: "tw", nm: "Tailwind CSS", use: ["the-last-record"], note: "THE LAST RECORD의 화면 스타일에 썼어요." },
     { ic: "3D", nm: "three.js", use: ["ieum"], note: "IEUM 홈의 3D 마을을 three.js로 구현했어요." },
     { ic: "LH", nm: "Lighthouse", use: ["keepsy"], note: "같은 조건에서 버전을 번갈아 5회씩 측정해 로그인 점수 76에서 93을 확인했어요." },
     { ic: "▲", nm: "Vercel", use: ["ieum", "pinder"], note: "IEUM과 pinder를 Vercel에 배포했어요." },
     { ic: "SB", nm: "Spring Boot", use: ["keepsy"], note: "Keepsy 백엔드 스택이에요(백엔드는 팀원 담당). 부트캠프 실습 내용은 블로그에 정리했어요.", blog: ["Spring 학습 글", BLOG + "/tag/spring/"] },
     { ic: "SQL", nm: "MySQL", use: ["matjip"], note: "맛집로그에서 JDBC로 MySQL을 다루고, 1인 1리뷰를 UNIQUE 제약으로 보장했어요.", blog: ["SQL 학습 글", BLOG + "/tag/sql/"] },
-    { ic: "Git", nm: "Git · GitHub", use: ["keepsy", "ieum", "pinder", "matjip", "the-last-record"], note: "모든 프로젝트를 GitHub로 협업했어요. 병합 전 git merge-tree로 충돌을 확인해요.", blog: ["Git 학습 글", BLOG + "/tag/git/"] },
+    { ic: "Git", nm: "Git · GitHub", use: ["keepsy", "ieum", "pinder", "matjip", "the-last-record", "fory"], note: "모든 프로젝트를 GitHub로 관리했어요. 병합 전 git merge-tree로 충돌을 확인해요.", blog: ["Git 학습 글", BLOG + "/tag/git/"] },
     { ic: "AI", nm: "Claude Code", use: ["the-last-record"], note: "THE LAST RECORD를 AI 코딩 도구로 하루 만에 구현했어요." }
   ];
 
